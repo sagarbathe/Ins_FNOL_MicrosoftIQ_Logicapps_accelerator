@@ -127,7 +127,10 @@ tab, or use a standalone browser app as a workaround.
 **Tool/service:** FNOL Investigation, inside Teams.
 
 1. Expand **Private email intake and initial screening**.
-2. Read the missing-information and potential-risk observations.
+2. Read the spaced summary, severity evidence, potential narrative fraud
+   indicators, possible subrogation, next steps and unknowns. Potential fraud
+   indicators have red warning markers; these are unverified observations,
+   not established fraud findings. Empty sections explicitly say none were identified.
 3. Expand **Full email text (unverified)**.
 4. Verify the policyholder, policy number and reported vehicle match the email.
 5. Scroll to the policyholder's final sign-off; for Scenario 1 this is
@@ -135,6 +138,19 @@ tab, or use a standalone browser app as a workaround.
 
 **Expected:** The complete normalized email is present through the final
 signature. Both the source narrative and screening remain in the private panel.
+
+Expand **Additional questions to ask** for case-specific prompts about the
+policyholder, policy details, coverage guidance, next steps and current referral
+routing. When the email contains one recognizable policy reference, suggestions
+include that exact reference (for example, `POL-00001`); it remains unverified
+until checked against records. If the reference is absent or ambiguous, the app
+asks you to confirm it rather than choosing or inventing one. Selecting a
+suggestion only fills the editable question box; review it and select
+**Investigate privately** to send. General policy guidance does not establish
+the coverage this policyholder actually purchased.
+
+Suggestions appear above the conversation. After a follow-up completes, the
+app scrolls to the new answer immediately above the question box.
 
 Severity and potential-fraud labels should have affirmative, relevant narrative
 support. A negative injury statement, routine pending report, photographs or

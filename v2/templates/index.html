@@ -23,8 +23,18 @@
       <label for="case">Assigned case</label><select id="case"></select>
       <details id="email-intake" hidden>
         <summary>Private email intake and initial screening</summary>
-        <pre id="email-screening"></pre>
+        <div id="email-screening"></div>
         <details><summary>Full email text (unverified)</summary><pre id="email-source"></pre></details>
+      </details>
+      <details id="suggested-questions" hidden>
+        <summary>Additional questions to ask</summary>
+        <p>Select a suggestion to fill the question box, edit it if needed, then select
+          <strong>Investigate privately</strong>. Nothing is sent automatically.</p>
+        <p id="question-context"></p>
+        <div id="question-groups"></div>
+        <p>Answers depend on your access to the underlying records and guidance.
+          Email statements and policy references remain unverified until checked.
+          General policy guidance is not proof of the coverage purchased.</p>
       </details>
       <div id="conversation" aria-live="polite"></div>
       <form id="question-form">

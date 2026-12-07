@@ -16,5 +16,35 @@ button, #login { display: inline-block; padding: .65rem 1rem; margin-top: .75rem
 button:disabled { opacity: .5; cursor: wait; }
 article { margin: 1rem 0; padding: 1rem; background: light-dark(white, #161b22); border-radius: .5rem; border: 1px solid light-dark(#dce2ec, #30363d); }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; }
+#email-intake { margin-top: 1.5rem; }
+#email-intake > summary { cursor: pointer; font-weight: 600; }
+#email-screening { margin: 1rem 0 1.5rem; padding: 1.25rem; background: light-dark(white, #161b22); border: 1px solid light-dark(#dce2ec, #30363d); border-radius: .5rem; line-height: 1.6; overflow-wrap: anywhere; }
+.screening-notice { margin-top: 0; padding-left: .8rem; border-left: 3px solid #718096; }
+.screening-processing { font-size: .85rem; color: light-dark(#536173, #9aa8bb); }
+.screening-urgency { display: inline-block; margin: .25rem 0 0; padding: .25rem .7rem; border: 1px solid #718096; border-radius: .3rem; font-weight: 700; }
+.screening-urgency.urgent { color: light-dark(#8a4600, #ffcb85); border-color: currentColor; }
+.screening-section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid light-dark(#dce2ec, #30363d); }
+.screening-section h3 { margin: 0 0 .65rem; font-size: 1rem; }
+.screening-section p, .screening-section ul { margin: 0; }
+.screening-section ul { padding-left: 1.4rem; }
+.screening-section li { margin: .45rem 0; white-space: pre-wrap; }
+.screening-fraud { padding: 1rem; border: 1px solid light-dark(#b42318, #ff938a); border-radius: .4rem; background: light-dark(#fff4f2, #321b1c); }
+.screening-fraud h3, .screening-fraud li::marker { color: light-dark(#b42318, #ff938a); }
+.screening-fraud li::marker { content: "!  "; font-weight: 800; }
+body[data-theme="contrast"] #email-screening { background: #000; border-color: #fff; }
+body[data-theme="contrast"] .screening-fraud { background: #000; border: 2px solid #fff; }
+body[data-theme="contrast"] .screening-fraud h3,
+body[data-theme="contrast"] .screening-fraud li::marker,
+body[data-theme="contrast"] .screening-processing,
+body[data-theme="contrast"] .screening-urgency.urgent { color: #fff; }
+#suggested-questions { margin: 1.5rem 0; line-height: 1.6; }
+#suggested-questions > summary { cursor: pointer; font-weight: 600; }
+.question-group { margin: 1.25rem 0; }
+.question-group h3 { font-size: 1rem; margin-bottom: .35rem; }
+.question-group p { margin: .35rem 0; }
+.question-suggestion { display: block; width: 100%; text-align: left; line-height: 1.5; padding: .8rem 1rem; background: light-dark(#edf4fc, #182a40); color: light-dark(#134b83, #b6d8ff); border: 1px solid light-dark(#94b8dc, #52779e); }
+.question-suggestion:hover { background: light-dark(#dceafb, #233b57); }
+.question-suggestion:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+body[data-theme="contrast"] .question-suggestion { background: #000; color: #fff; border-color: #fff; }
 footer { font-size: .8rem; margin-top: 3rem; }
 [hidden] { display: none !important; }

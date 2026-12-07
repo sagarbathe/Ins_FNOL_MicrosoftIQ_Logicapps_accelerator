@@ -8,6 +8,7 @@ let escalationDraft = null;
 let escalationBusy = false;
 let intakeOperator = false;
 let recoveryBusy = false;
+let suggestedQuestionCase = null;
 const inTeams = document.body.dataset.teams === "true";
 const byId = (id) => document.getElementById(id);
 function status(text) { byId("status").textContent = text; }
@@ -34,6 +35,7 @@ function append(role, text) {
   content.textContent = text;
   block.append(label, content);
   byId("conversation").append(block);
+  return block;
 }
 function showConsents(links, pending) {
   byId("consent").replaceChildren();
@@ -49,6 +51,107 @@ function showConsents(links, pending) {
   }
   byId("resume").hidden = !pending;
 }
+function renderScreening(email, processing) {
+  const container = byId("email-screening");
+  container.replaceChildren();
+  const notice = document.createElement("p");
+  notice.className = "screening-notice";
+  notice.textContent = email.notice;
+  const phase = document.createElement("p");
+  phase.className = "screening-processing";
+  phase.textContent = `Processing: ${processing.phase}`;
+  container.append(notice, phase);
+  const triage = email.triage;
+  if (!triage) {
+    const pending = document.createElement("p");
+    pending.textContent = "Initial screening is pending or requires operator recovery.";
+    container.append(pending);
+    return;
+  }
+  const urgency = document.createElement("p");
+  urgency.className = triage.urgency === "urgent" ? "screening-urgency urgent" : "screening-urgency";
+  urgency.textContent = `Urgency: ${triage.urgency}`;
+  container.append(urgency);
+  function section(title, items, empty, className = "") {
+    const block = document.createElement("section");
+    block.className = `screening-section ${className}`.trim();
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    block.append(heading);
+    if (items.length) {
+      const list = document.createElement("ul");
+      for (const text of items) {
+        const item = document.createElement("li");
+        item.textContent = text;
+        list.append(item);
+      }
+      block.append(list);
+    } else {
+      const message = document.createElement("p");
+      message.textContent = empty;
+      block.append(message);
+    }
+    container.append(block);
+  }
+  section("Summary", [triage.summary]);
+  section("Severity evidence", triage.severity_evidence, "No severity evidence identified in the email.");
+  section("Potential narrative fraud indicators",
+    triage.fraud_indicators.map((item) => `${item.indicator}: "${item.evidence}"`),
+    "No potential narrative fraud indicators identified.",
+    triage.fraud_indicators.length ? "screening-fraud" : "");
+  section("Possible subrogation", [
+    triage.subrogation.candidate ? "Potential recovery identified - requires human review." : "Not identified.",
+    ...triage.subrogation.evidence
+  ]);
+  section("Next steps", triage.next_steps, "No next steps provided.");
+  section("Unknowns", triage.unknowns, "No unknowns listed in this screening.");
+}
+function renderSuggestedQuestions(email) {
+  const container = byId("question-groups");
+  container.replaceChildren();
+  const references = new Map();
+  for (const match of `${email?.subject || ""}\n${email?.visible_text || ""}`.matchAll(/\bPOL-?\d{4,12}\b/gi)) {
+    if (!references.has(match[0].toUpperCase())) references.set(match[0].toUpperCase(), match[0]);
+  }
+  const policy = references.size === 1 ? [...references.values()][0] : null;
+  const subject = policy || (email ? "the policy referenced in this email" : "this case");
+  byId("question-context").textContent = policy
+    ? `Policy reference from the email (unverified): ${policy}`
+    : references.size > 1
+      ? "Multiple policy references appear in the email. Review and specify the intended policy before sending."
+      : "No unique policy reference was identified. Confirm the policy number before requesting policy-specific details.";
+  const groups = [
+    ["Policyholder and policy details", [
+      `Get policyholder and policy details for ${subject}, including status, effective dates, insured vehicles, coverage limits and deductibles. Cite the records and flag any mismatch with the email.`,
+      `What other policies and previous claims are linked to the policyholder for ${subject}? Keep this reported incident separate from existing claims and do not invent a claim ID.`,
+      `Are there existing fraud signals or recovery flags relevant to ${subject}? Separate recorded findings from unverified email statements and distinguish unavailable data from no matching records.`
+    ]],
+    ["Coverage and next steps", [
+      `For the incident reported for ${subject}, what policy wording, exclusions, endorsements and deductible rules should I review? Cite the guidance and identify which terms are actually recorded for this policy.`,
+      `What reporting requirements, missing information and adjuster-assignment steps should I review for ${subject} and the reported incident? Cite the guidance and recommend the next actions for human review.`,
+      `Does the email about ${subject} warrant further fraud screening or third-party recovery review? Compare the narrative with the relevant procedures, cite the evidence and identify what a human must verify.`
+    ]],
+    ["Current referral guidance", [
+      `Who currently handles SIU referrals relevant to ${subject}? Verify the routing from the complete source email, cite it and report the sent and effective dates. If it cannot be verified, say so and do not guess a recipient.`
+    ]]
+  ];
+  for (const [title, questions] of groups) {
+    const group = document.createElement("div");
+    group.className = "question-group";
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    group.append(heading);
+    for (const question of questions) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "question-suggestion";
+      button.textContent = question;
+      group.append(button);
+    }
+    container.append(group);
+  }
+  byId("suggested-questions").hidden = false;
+}
 async function loadConversation() {
   const requestId = ++historyRequest;
   const caseId = byId("case").value;
@@ -60,8 +163,15 @@ async function loadConversation() {
   byId("no-delivery").checked = false;
   for (const id of ["escalation-recipient", "escalation-subject", "escalation-body"]) byId(id).value = "";
   byId("email-intake").hidden = true;
-  byId("email-screening").textContent = "";
+  byId("email-screening").replaceChildren();
   byId("email-source").textContent = "";
+  byId("suggested-questions").hidden = true;
+  byId("question-groups").replaceChildren();
+  byId("question-context").textContent = "";
+  if (suggestedQuestionCase !== null) {
+    byId("question").value = "";
+    suggestedQuestionCase = null;
+  }
   showConsents([], false);
   loading = true;
   byId("send").disabled = true;
@@ -75,22 +185,12 @@ async function loadConversation() {
     if (requestId !== historyRequest) return;
     if (source.intake) {
       const email = source.intake;
-      const triage = email.triage;
       byId("email-intake").hidden = false;
       byId("email-recovery").hidden = !intakeOperator;
       byId("email-source").textContent = `From: ${email.sender}\nSubject: ${email.subject}\nReceived: ${email.received_at}\n\n${email.visible_text}`;
-      const screening = triage ? [
-        `Urgency: ${triage.urgency}`, triage.summary,
-        "Severity evidence:", ...triage.severity_evidence.map((item) => `- ${item}`),
-        "Potential narrative fraud indicators:",
-        ...triage.fraud_indicators.map((item) => `- ${item.indicator}: "${item.evidence}"`),
-        `Possible subrogation: ${triage.subrogation.candidate ? "Yes - requires review" : "Not identified"}`,
-        ...triage.subrogation.evidence.map((item) => `- ${item}`),
-        "Next steps:", ...triage.next_steps.map((item) => `- ${item}`),
-        "Unknowns:", ...triage.unknowns.map((item) => `- ${item}`)
-      ].join("\n") : "Initial screening is pending or requires operator recovery.";
-      byId("email-screening").textContent = `${email.notice}\n\nProcessing: ${source.processing.phase}\n\n${screening}`;
+      renderScreening(email, source.processing);
     }
+    renderSuggestedQuestions(source.intake);
     for (const message of result.messages) {
       append(message.role === "user" ? "You" : "Agent", message.text);
     }
@@ -128,7 +228,10 @@ async function send(resume) {
   try {
     const body = resume ? {case_id: caseId, resume: true} : {case_id: caseId, message};
     const result = await api("/api/chat", body);
-    if (result.text) append("Agent", result.text);
+    if (result.text) {
+      const answer = append("Agent", result.text);
+      answer.scrollIntoView({behavior: "smooth", block: "start"});
+    }
     showConsents(result.consent_links, result.consent_links.length > 0);
     if (!resume) byId("question").value = "";
     status(result.consent_links.length ? "Complete sign-in in the authorization window, then resume." : "Private response received.");
@@ -147,6 +250,18 @@ byId("question-form").addEventListener("submit", (event) => {
 });
 byId("resume").addEventListener("click", () => send(true));
 byId("case").addEventListener("change", loadConversation);
+byId("suggested-questions").addEventListener("click", (event) => {
+  const suggestion = event.target.closest(".question-suggestion");
+  if (!suggestion) return;
+  if (busy || loading) {
+    status("Wait for the current case request to finish before choosing another question.");
+    return;
+  }
+  byId("question").value = suggestion.textContent.trim();
+  suggestedQuestionCase = byId("case").value;
+  byId("question").focus();
+  status("Suggested question added. Review or edit it, then select Investigate privately to send.");
+});
 byId("logout").addEventListener("click", async () => {
   try { await api("/logout", {}); window.location.assign("/"); }
   catch (error) { status(error.message); }
