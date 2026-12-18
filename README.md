@@ -6,8 +6,7 @@ Foundry IQ and individual Work IQ authorization.
 
 ## Demo video
 
-[Download demo video](https://github.com/sagarbathe/Ins_FNOL_MicrosoftIQ_Logicapps_accelerator/raw/refs/heads/main/docs/media/fnol-teams-live-clickthrough-rough-v15.mp4) (rough v15, 3:32)
-with [matching captions (SRT)](docs/media/fnol-teams-live-clickthrough-rough-v15.srt).
+[Download demo video](https://github.com/sagarbathe/Ins_FNOL_MicrosoftIQ_Logicapps_accelerator/raw/refs/heads/main/docs/media/fnol-teams-live-clickthrough-rough-v15.mp4) (3:32)
 Real Teams clicks show a synthetic FNOL investigation using records, illustrative
 guidance and work context.
 
