@@ -4,6 +4,14 @@ An isolated Microsoft IQ pilot: approved mailbox intake, private investigation
 inside Microsoft Teams, native Fabric IQ Gen 2 ontology grounding, ACL-aware
 Foundry IQ and individual Work IQ authorization.
 
+## Demo video
+
+[Watch or download the Teams demo (rough v15, 3:32)](docs/media/fnol-teams-live-clickthrough-rough-v15.mp4)
+with [matching captions (SRT)](docs/media/fnol-teams-live-clickthrough-rough-v15.srt).
+Real Teams clicks show a synthetic FNOL investigation using records, illustrative
+guidance and work context. Processing waits are edited out. This is a pilot rough
+cut, not production acceptance; the visible evidence limitations still apply.
+
 This revision contains **v2 only**. V1 code, automated tests, diagnostic scripts,
 synthetic HTTP probes and historical reports are not part of the published tree.
 Fresh deployments require neither the v1 repository nor any v1 cloud resources.

@@ -1,0 +1,322 @@
+1
+00:00:00,354 --> 00:00:02,874
+In a typical insurance claim, a driver reports
+
+2
+00:00:02,874 --> 00:00:06,672
+vehicle damage. This first notice of loss starts
+
+3
+00:00:06,672 --> 00:00:10,394
+an investigation into the policy, circumstances
+and next
+
+4
+00:00:10,394 --> 00:00:10,756
+steps.
+
+5
+00:00:11,746 --> 00:00:14,879
+Behind the scenes, monitoring tracks notices
+arriving in
+
+6
+00:00:14,879 --> 00:00:18,088
+the approved mailbox. A Foundry agent screens
+each
+
+7
+00:00:18,088 --> 00:00:20,882
+email before a case notification reaches the
+analyst.
+
+8
+00:00:22,003 --> 00:00:25,138
+Here in Teams, the new synthetic notice appears
+
+9
+00:00:25,138 --> 00:00:28,723
+in the Intake channel. The card shares no
+
+10
+00:00:28,723 --> 00:00:31,812
+email body or private analysis with the channel.
+
+11
+00:00:32,879 --> 00:00:36,376
+We select Investigate privately on the
+notification. Teams
+
+12
+00:00:36,376 --> 00:00:39,640
+opens the case inside the private investigation
+app,
+
+13
+00:00:40,117 --> 00:00:42,570
+rather than posting the analyst's questions to
+the
+
+14
+00:00:42,570 --> 00:00:42,854
+channel.
+
+15
+00:00:43,839 --> 00:00:46,351
+The assigned case sits above three working
+areas:
+
+16
+00:00:46,844 --> 00:00:50,034
+email screening, suggested questions and private
+answers. The
+
+17
+00:00:50,034 --> 00:00:51,952
+pilot acceptance warning stays visible.
+
+18
+00:00:52,841 --> 00:00:54,981
+Expand the email area to read the screening
+
+19
+00:00:54,981 --> 00:00:58,990
+summary and missing facts. This preliminary
+review uses
+
+20
+00:00:58,990 --> 00:01:02,430
+unverified email statements, not retrieval from
+the three
+
+21
+00:01:02,430 --> 00:01:02,870
+sources.
+
+22
+00:01:04,000 --> 00:01:06,548
+The suggestions are business questions for this
+notice's
+
+23
+00:01:06,548 --> 00:01:10,903
+policy. Selecting one fills the question box;
+the
+
+24
+00:01:10,903 --> 00:01:13,953
+analyst reviews it before submitting, and
+nothing sends
+
+25
+00:01:13,953 --> 00:01:14,515
+automatically.
+
+26
+00:01:15,691 --> 00:01:18,738
+First, choose the policyholder and policy
+details question.
+
+27
+00:01:19,317 --> 00:01:22,320
+It asks for recorded dates, vehicles, limits and
+
+28
+00:01:22,320 --> 00:01:25,604
+deductibles, with citations and a mismatch check
+against
+
+29
+00:01:25,604 --> 00:01:26,043
+the email.
+
+30
+00:01:27,017 --> 00:01:30,433
+After review, we submit the question once. The
+
+31
+00:01:30,433 --> 00:01:33,647
+returned answer brings together the recorded
+policy details
+
+32
+00:01:33,647 --> 00:01:36,299
+and flags differences for the analyst to check.
+
+33
+00:01:37,057 --> 00:01:39,850
+Read the recorded policy status alongside its
+effective
+
+34
+00:01:39,850 --> 00:01:43,021
+dates. Neither field by itself decides whether
+this
+
+35
+00:01:43,021 --> 00:01:45,495
+reported incident falls within the policy
+coverage.
+
+36
+00:01:47,097 --> 00:01:50,178
+The answer flags a timing mismatch. Check the
+
+37
+00:01:50,178 --> 00:01:53,316
+incident date and any renewal before relying on
+
+38
+00:01:53,316 --> 00:01:54,239
+the active status.
+
+39
+00:01:55,511 --> 00:01:58,253
+Next, select the policy wording and deductible
+question.
+
+40
+00:01:58,789 --> 00:02:01,732
+This combines illustrative procedure guidance
+with the policy's
+
+41
+00:02:01,732 --> 00:02:04,701
+recorded fields, rather than treating general
+guidance as
+
+42
+00:02:04,701 --> 00:02:05,464
+purchased coverage.
+
+43
+00:02:06,391 --> 00:02:09,023
+We submit the reviewed question once and wait
+
+44
+00:02:09,023 --> 00:02:12,709
+for its response. Here, Foundry guidance and
+Fabric
+
+45
+00:02:12,709 --> 00:02:15,579
+records are both used to separate general rules
+
+46
+00:02:15,579 --> 00:02:16,840
+from recorded terms.
+
+47
+00:02:18,079 --> 00:02:20,179
+The answer cites the policy wording guide and
+
+48
+00:02:20,179 --> 00:02:23,596
+related procedures. It highlights sections to
+review, including
+
+49
+00:02:23,596 --> 00:02:27,280
+loss reporting, exclusions, endorsements and
+deductible rules, without
+
+50
+00:02:27,280 --> 00:02:28,192
+confirming coverage.
+
+51
+00:02:29,173 --> 00:02:32,107
+Roadside assistance is recorded, but full
+endorsement terms
+
+52
+00:02:32,107 --> 00:02:35,209
+still need the policy document. A comprehensive
+deductible
+
+53
+00:02:35,209 --> 00:02:38,320
+does not prove that comprehensive coverage was
+actually
+
+54
+00:02:38,320 --> 00:02:38,786
+purchased.
+
+55
+00:02:39,766 --> 00:02:42,973
+Finally, select the current referral guidance
+question. It
+
+56
+00:02:42,973 --> 00:02:46,054
+asks who handles special investigations
+referrals, and requests
+
+57
+00:02:46,054 --> 00:02:48,884
+complete email evidence with sent and effective
+dates.
+
+58
+00:02:49,973 --> 00:02:53,041
+We submit the routing question once. The private
+
+59
+00:02:53,041 --> 00:02:56,766
+answer adds operational context, which the
+analyst checks
+
+60
+00:02:56,766 --> 00:02:59,209
+against the source evidence before taking
+action.
+
+61
+00:03:00,167 --> 00:03:02,387
+The answer finds a routing directive, but cannot
+
+62
+00:03:02,387 --> 00:03:05,883
+verify that routing is currently operational. It
+reports
+
+63
+00:03:05,883 --> 00:03:08,982
+delivery failures and recommends human
+confirmation before any
+
+64
+00:03:08,982 --> 00:03:09,880
+confidential referral.
+
+65
+00:03:10,776 --> 00:03:13,502
+The source provides a received timestamp, not a
+
+66
+00:03:13,502 --> 00:03:18,185
+verified sent timestamp. Keep that distinction
+clear, and
+
+67
+00:03:18,185 --> 00:03:20,719
+do not infer when the routing email was
+
+68
+00:03:20,719 --> 00:03:21,046
+sent.
+
+69
+00:03:22,003 --> 00:03:25,426
+Records, illustrative guidance and work context
+come together
+
+70
+00:03:25,426 --> 00:03:29,179
+inside Teams. The analyst compares evidence,
+checks source
+
+71
+00:03:29,179 --> 00:03:31,333
+limits and keeps control of the next decision.
